@@ -1,0 +1,419 @@
+<title>La Michi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+/* Layout: one narrow reading column; section labels sit in a left rail on wide
+   screens and collapse above each heading on phones. Decisions are framed cards. */
+:root {
+  --bg:        #eef1f2;
+  --surface:   #ffffff;
+  --surface-2: #e4e9ea;
+  --ink:       #16242b;
+  --ink-soft:  #4a6069;
+  --ink-faint: #7b9099;
+  --rule:      #cdd7da;
+  --accent:    #a81f47;
+  --accent-2:  #0f6d74;
+
+  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:        #0e1619;
+    --surface:   #16232800;
+    --surface-2: #1a282d;
+    --ink:       #e8eef0;
+    --ink-soft:  #a6bcc4;
+    --ink-faint: #748c95;
+    --rule:      #2a3c43;
+    --accent:    #f2789b;
+    --accent-2:  #4fc7cd;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:        #0e1619;
+  --surface:   #16232800;
+  --surface-2: #1a282d;
+  --ink:       #e8eef0;
+  --ink-soft:  #a6bcc4;
+  --ink-faint: #748c95;
+  --rule:      #2a3c43;
+  --accent:    #f2789b;
+  --accent-2:  #4fc7cd;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.62;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 47rem;
+  margin: 0 auto;
+  padding-inline: 20px;
+  padding-block: clamp(2.5rem, 7vw, 5rem) 4rem;
+}
+
+/* ---------- masthead ---------- */
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(2.9rem, 10vw, 4.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.028em;
+  margin: 0 0 0.9rem;
+  text-wrap: balance;
+}
+.standfirst {
+  font-size: clamp(1.15rem, 2.6vw, 1.4rem);
+  line-height: 1.45;
+  color: var(--ink-soft);
+  margin: 0 0 2.2rem;
+  max-width: 34ch;
+  text-wrap: balance;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 1.4rem 1.8rem;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding-block: 1.4rem;
+  margin-bottom: 1.6rem;
+}
+.fact dt {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 0.4rem;
+}
+.fact dd {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 0.97rem;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 3.4rem;
+}
+.links a {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 0.92rem;
+  text-decoration: none;
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 0.44rem 1rem;
+  transition: border-color 0.15s, color 0.15s;
+}
+.links a:hover, .links a:focus-visible { border-color: var(--accent); color: var(--accent); }
+.links a.primary { border-color: var(--accent); color: var(--accent); }
+.links a.primary:hover { background: var(--accent); color: var(--bg); }
+
+/* ---------- sections ---------- */
+section { margin-bottom: 3.2rem; }
+
+.label {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 0.55rem;
+}
+h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 4vw, 1.95rem);
+  line-height: 1.16;
+  letter-spacing: -0.018em;
+  margin: 0 0 1rem;
+  text-wrap: balance;
+}
+h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.08rem;
+  line-height: 1.3;
+  letter-spacing: -0.006em;
+  margin: 0 0 0.5rem;
+  text-wrap: balance;
+}
+p { margin: 0 0 1.05rem; max-width: 64ch; }
+p:last-child { margin-bottom: 0; }
+strong { font-weight: 600; }
+
+.pull {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(1.2rem, 3.2vw, 1.5rem);
+  line-height: 1.32;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  border-left: 3px solid var(--accent);
+  padding-left: 1.15rem;
+  margin: 2rem 0;
+  max-width: 40ch;
+  text-wrap: balance;
+}
+
+/* ---------- decisions ---------- */
+.decisions { display: grid; gap: 1.1rem; }
+.decision {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 1.35rem 1.4rem;
+}
+:root[data-theme="dark"] .decision,
+:root:not([data-theme="light"]) .decision { background: var(--surface-2); }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .decision { background: var(--surface); }
+}
+.decision p { font-size: 0.99rem; margin-bottom: 0.75rem; }
+.tradeoff {
+  font-family: var(--mono);
+  font-size: 0.79rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  border-top: 1px dashed var(--rule);
+  padding-top: 0.7rem;
+  margin: 0;
+  max-width: none;
+}
+.tradeoff b {
+  color: var(--accent-2);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+}
+
+/* ---------- figure ---------- */
+figure {
+  margin: 0 0 1.2rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 1.1rem;
+}
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+figcaption {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: var(--ink-faint);
+  margin-top: 0.85rem;
+}
+
+/* ---------- video callout ---------- */
+.watch {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  padding: 1.3rem 1.4rem;
+  transition: background 0.15s;
+}
+.watch:hover, .watch:focus-visible { background: var(--surface); }
+.watch .label { margin-bottom: 0.35rem; }
+.watch h3 { margin-bottom: 0.3rem; }
+.watch p { font-size: 0.95rem; color: var(--ink-soft); margin: 0; }
+
+/* ---------- lists ---------- */
+ul.plain { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.9rem; }
+ul.plain li { padding-left: 1.3rem; position: relative; max-width: 64ch; }
+ul.plain li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0.62em;
+  width: 0.45rem; height: 0.45rem;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+}
+
+/* ---------- footer ---------- */
+footer {
+  border-top: 1px solid var(--rule);
+  padding-top: 1.6rem;
+  margin-top: 4rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  line-height: 1.7;
+  color: var(--ink-faint);
+}
+footer a { color: var(--ink-soft); }
+
+@media (min-width: 60rem) {
+  section { display: grid; grid-template-columns: 8.5rem 1fr; gap: 2.2rem; }
+  section > .label { grid-column: 1; margin-top: 0.42rem; text-align: right; }
+  section > :not(.label) { grid-column: 2; min-width: 0; }
+}
+</style>
+
+<div class="wrap">
+
+  <p class="eyebrow">Case study · Technical assessment · 2026</p>
+  <h1>La&nbsp;Michi</h1>
+  <p class="standfirst">A paletería chain kept its sales in notebooks. I designed and built the system that replaced them.</p>
+
+  <dl class="facts">
+    <div class="fact"><dt>Role</dt><dd>Sole designer and developer</dd></div>
+    <div class="fact"><dt>Scope</dt><dd>Problem framing to shipped product</dd></div>
+    <div class="fact"><dt>Timeline</dt><dd>Ten days</dd></div>
+    <div class="fact"><dt>Context</dt><dd>Technical assessment, energy-sector employer</dd></div>
+  </dl>
+
+  <div class="links">
+    <a class="primary" href="https://youtu.be/n39fcSU4ADw">Watch the walkthrough</a>
+    <a href="https://github.com/Navva32/la-michi">Source and documentation</a>
+  </div>
+
+  <section>
+    <p class="label">The problem</p>
+    <div>
+      <h2>Three people needed the same numbers and none of them could get to them</h2>
+      <p>The case: La Michi, a paletería chain, sells popsicles and drinks across several branches. Every sale is written in a notebook or typed into a spreadsheet that lives on one person's phone, and totals move between branches over WhatsApp.</p>
+      <p>The brief framed it as a reporting problem. Reading it as one would have produced a dashboard nobody opened. The actual failure was that three different people needed three different things from the same data, and the system that existed served none of them:</p>
+      <ul class="plain">
+        <li>The <strong>employee</strong> at the counter needed to record a sale in seconds, mid-queue, without doing arithmetic.</li>
+        <li>The <strong>branch manager</strong> needed to see how their own branch was doing, and only their own branch.</li>
+        <li>The <strong>owner</strong> needed to compare branches and spot what was moving, without learning a reporting tool to do it.</li>
+      </ul>
+      <p class="pull">Design the permission model first, and the interface follows. Design the interface first, and you spend the rest of the project patching who can see what.</p>
+    </div>
+  </section>
+
+  <section>
+    <p class="label">Constraint</p>
+    <div>
+      <h2>Ten days, one person, no users to test with</h2>
+      <p>This was a technical assessment: a defined business case with a fixed deadline, worked solo. La Michi was the scenario rather than a live client, so there were no staff to talk to and no counter to stand behind. I want to be precise about what that means: <strong>there was no user research and no usability testing.</strong> Every decision below came from reasoning about the three roles and the operating context, not from watching anyone use it.</p>
+      <p>What I could do inside those limits was make the model explicit, keep the surface small, and write down what I would need to check the moment real users touched it. The last section of this page is that list.</p>
+    </div>
+  </section>
+
+  <section>
+    <p class="label">Decisions</p>
+    <div>
+      <h2>Five choices that shaped the product</h2>
+      <div class="decisions">
+
+        <div class="decision">
+          <h3>The branch is the unit, not the user</h3>
+          <p>Every user and every sale belongs to one branch. Permissions fall out of that relationship instead of being managed as a separate list: staff see their branch, the owner sees all of them. Adding a location means adding a row, not reconfiguring access.</p>
+          <p class="tradeoff"><b>Trade-off</b> A person who works across two branches has no clean representation. For a chain this size that case does not exist yet; at fifteen branches it would, and the model would need a join table.</p>
+        </div>
+
+        <div class="decision">
+          <h3>Price is stored on the line item, not looked up</h3>
+          <p>A sale is split into a header and its line items, and each line keeps the price it actually sold at. When a product's price changes next month, last month's sales stay correct.</p>
+          <p class="tradeoff"><b>Trade-off</b> The same number lives in two places, so a typo in a past sale has to be corrected there rather than fixed centrally. Historical accuracy was worth more than a single source of truth here, because the owner's whole reason for wanting the system was to trust old numbers.</p>
+        </div>
+
+        <div class="decision">
+          <h3>The counter screen does the arithmetic</h3>
+          <p>Recording a sale means picking products and quantities; totals compute as you go. The employee is standing in front of a customer with a line behind them, so the interaction had to survive being done fast and half-attended.</p>
+          <p class="tradeoff"><b>Trade-off</b> Automatic totals hide a mistyped quantity behind a plausible number. A confirmation step before saving would catch it, and that is the first thing I would test.</p>
+        </div>
+
+        <div class="decision">
+          <h3>An assistant instead of a report builder</h3>
+          <p>The owner does not want to learn filters and date ranges to find out which branch is slipping. So the question stays in plain language and an assistant built on Amazon Bedrock answers it against the real sales data, alongside a dashboard with the handful of figures that matter and a seven-day trend.</p>
+          <p class="tradeoff"><b>Trade-off</b> A generated answer can be confidently wrong in a way a chart cannot, and the person least equipped to catch it is exactly the person using it. That is a live risk, not a solved one — it is why the dashboard still shows the underlying numbers rather than deferring entirely to the assistant.</p>
+        </div>
+
+        <div class="decision">
+          <h3>The assistant degrades instead of breaking</h3>
+          <p>When the model does not respond, the feature falls back to rules-based answers rather than showing an error. The owner asked a question about their business; whether a third-party service is reachable is not their problem and should not become their problem.</p>
+          <p class="tradeoff"><b>Trade-off</b> The fallback answers are noticeably thinner. Saying so in the interface would be more honest than letting the quality quietly drop, and I did not solve that.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="label">The model</p>
+    <div>
+      <h2>What the structure looks like</h2>
+      <figure>
+        <img src="erd.png" alt="Entity-relationship diagram showing Sucursal linked to Usuario and Venta, Venta linked to Detalle Venta, and Detalle Venta linked to Producto.">
+        <figcaption>Sucursal anchors the model. Usuario carries a role and a branch reference, which together drive permissions. Venta and Detalle Venta separate the sale from its lines so one sale can hold several products at the prices they sold for.</figcaption>
+      </figure>
+      <p>Two entities carry the whole permission system between them. That was the point of settling the model before drawing a single screen.</p>
+    </div>
+  </section>
+
+  <section>
+    <p class="label">Shipped</p>
+    <div>
+      <h2>Built, deployed, and handed over</h2>
+      <p>Django and PostgreSQL, deployed on AWS with an assistant integrated through Amazon Bedrock, documented with an architecture diagram, the model above, and a README written so someone else could pick it up.</p>
+      <p>I presented the product and the reasoning behind it to a director and passed the technical interview. The deployment has since been taken down to stop the running costs; the walkthrough shows it working.</p>
+      <a class="watch" href="https://youtu.be/n39fcSU4ADw">
+        <p class="label">Walkthrough</p>
+        <h3>See the interface in use</h3>
+        <p>Recording a sale, the branch views, the dashboard, and the assistant answering a question about the business.</p>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <p class="label">Next</p>
+    <div>
+      <h2>What I would test first with real users</h2>
+      <p>These are the assumptions in the decisions above. Each one is a thing I reasoned my way to and would rather have watched:</p>
+      <ul class="plain">
+        <li><strong>Can an employee record a sale mid-queue without slowing down?</strong> Timed task with real staff at the counter, against their current notebook as the baseline. If it is slower than writing it down, nothing else matters.</li>
+        <li><strong>Does the automatic total hide errors?</strong> Plant a wrong quantity in a test session and see whether anyone catches it before saving. That answers whether the confirmation step is worth its friction.</li>
+        <li><strong>Does the owner trust the assistant's answers?</strong> Watch whether they cross-check against the dashboard, and what they do the first time it is wrong. Trust in a generated answer is behavioural and cannot be reasoned about from a desk.</li>
+        <li><strong>Are the dashboard's figures the right ones?</strong> I chose them. Asking the owner which three numbers they check first would either confirm that or replace it in ten minutes.</li>
+        <li><strong>Where does the branch model break?</strong> Find out whether anyone already covers shifts at a second location, which would invalidate the one-branch-per-user assumption sooner than expected.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    Diego Domínguez Nava · Product and solutions, Mexico City<br>
+    <a href="https://github.com/Navva32/la-michi">github.com/Navva32/la-michi</a> · <a href="https://linkedin.com/in/diegoanava">linkedin.com/in/diegoanava</a>
+  </footer>
+
+</div>
